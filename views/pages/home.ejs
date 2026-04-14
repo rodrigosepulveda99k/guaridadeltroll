@@ -1,0 +1,115 @@
+<!-- ══════════════════════════════════════════
+     VIEW: Home (index)
+     ══════════════════════════════════════════ -->
+
+<!-- ─── Hero ─────────────────────────────── -->
+<section class="text-center py-12 px-4">
+
+  <!-- Mascota Troll -->
+  <div class="flex justify-center mb-6">
+    <div class="relative">
+      <img
+        src="/img/logo-troll.png"
+        alt="Troll con anteojos de sol"
+        class="w-44 h-44 md:w-64 md:h-64 object-contain drop-shadow-2xl animate-bounce"
+        style="animation-duration: 3s;"
+      />
+      <!-- Glow effect -->
+      <div class="absolute inset-0 rounded-full bg-[#6B7E45]/20 blur-2xl -z-10"></div>
+    </div>
+  </div>
+
+  <!-- Subtítulo bienvenida -->
+  <p class="font-display text-[#F5ECD7] text-base md:text-xl tracking-[0.2em] uppercase mb-4 opacity-90">
+    ✦ &nbsp; BIENVENIDO &nbsp; ✦
+  </p>
+
+  <!-- Subtítulo misión + CTA juntos -->
+  <div class="inline-block bg-[#6B4F34]/60 border border-[#6B7E45] rounded-2xl px-6 py-5 mb-8 max-w-xl mx-auto shadow-lg">
+    <p class="text-[#F5ECD7] text-base md:text-lg leading-relaxed tracking-wide mb-4">
+      ⚔️ Tu misión: abrir la caja, armar la mesa y
+      <span class="text-[#8FA660] font-semibold">disfrutar de la aventura</span>
+    </p>
+    <!-- CTA Button directo debajo de la misión -->
+    <a
+      href="/catalogo"
+      class="inline-block w-full bg-[#6B7E45] hover:bg-[#4F5E33] text-[#F5ECD7]
+             font-display text-base md:text-lg px-8 py-3 rounded-xl shadow-xl uppercase tracking-widest
+             border-2 border-[#8FA660] transition-all duration-300 hover:scale-105 text-center"
+    >
+      🎲 Ver Catálogo
+    </a>
+  </div>
+</section>
+
+<!-- ─── Separador decorativo ─────────────── -->
+<div class="flex items-center gap-4 my-8 px-4">
+  <div class="flex-1 h-px bg-[#6B7E45]/50"></div>
+  <span class="text-[#6B7E45] text-2xl">✦</span>
+  <div class="flex-1 h-px bg-[#6B7E45]/50"></div>
+</div>
+
+<!-- ─── Sección Info / Features ───────────── -->
+<section class="mb-12 px-4">
+  <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+
+    <div class="bg-[#6B4F34]/50 border border-[#A8845F] rounded-2xl p-6 text-center shadow-lg
+                hover:border-[#6B7E45] transition-colors duration-300">
+      <div class="text-4xl mb-3">🎲</div>
+      <h3 class="font-display text-[#8FA660] text-xl mb-2">Juegos para Todos</h3>
+      <p class="text-[#E8D9BE] text-sm leading-relaxed">
+        Desde partidas express hasta épicas sesiones estratégicas. ¡Tenemos el juego ideal para tu grupo!
+      </p>
+    </div>
+
+    <div class="bg-[#6B4F34]/50 border border-[#A8845F] rounded-2xl p-6 text-center shadow-lg
+                hover:border-[#6B7E45] transition-colors duration-300">
+      <div class="text-4xl mb-3">🏰</div>
+      <h3 class="font-display text-[#8FA660] text-xl mb-2">Mundos por Explorar</h3>
+      <p class="text-[#E8D9BE] text-sm leading-relaxed">
+        Coloniza islas, combate epidemias, construye imperios. Cada caja es un portal a una aventura.
+      </p>
+    </div>
+
+    <div class="bg-[#6B4F34]/50 border border-[#A8845F] rounded-2xl p-6 text-center shadow-lg
+                hover:border-[#6B7E45] transition-colors duration-300">
+      <div class="text-4xl mb-3">🤝</div>
+      <h3 class="font-display text-[#8FA660] text-xl mb-2">Momentos Reales</h3>
+      <p class="text-[#E8D9BE] text-sm leading-relaxed">
+        Sin pantallas entre tú y los tuyos. Solo risas, estrategia y buenos recuerdos alrededor de la mesa.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── Separador decorativo ─────────────── -->
+<div class="flex items-center gap-4 my-8 px-4">
+  <div class="flex-1 h-px bg-[#6B7E45]/50"></div>
+  <span class="text-[#6B7E45] text-2xl">✦</span>
+  <div class="flex-1 h-px bg-[#6B7E45]/50"></div>
+</div>
+
+<!-- ─── Preview de juegos destacados ─────── -->
+<section class="px-4">
+  <h2 class="font-display text-[#F5ECD7] text-2xl md:text-3xl text-center mb-8 tracking-wide">
+    🌟 Destacados de la Guarida
+  </h2>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <% featured.forEach(function(game) { %>
+      <%- include('../partials/gameCard', { game: game }) %>
+    <% }) %>
+  </div>
+
+  <div class="text-center mt-10">
+    <a
+      href="/catalogo"
+      class="inline-block border-2 border-[#6B7E45] hover:bg-[#6B7E45] text-[#F5ECD7]
+             font-display text-base px-8 py-3 rounded-2xl uppercase tracking-widest
+             transition-all duration-300"
+    >
+      Ver todos los juegos →
+    </a>
+  </div>
+</section>

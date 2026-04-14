@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Google Font import ── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap');
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #6B4F34; }
+::-webkit-scrollbar-thumb { background: #6B7E45; border-radius: 4px; }

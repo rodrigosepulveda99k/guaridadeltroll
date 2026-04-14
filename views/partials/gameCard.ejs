@@ -1,0 +1,79 @@
+<!-- ══════════════════════════════════════════
+     PARTIAL: Game Card
+     Datos esperados: { game }
+     ══════════════════════════════════════════ -->
+<article class="group relative bg-[#F5ECD7] text-[#3a2a1a] rounded-2xl overflow-hidden shadow-xl
+                border-2 border-[#A8845F] hover:border-[#6B7E45]
+                transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col">
+
+  <!-- Badge de categoría -->
+  <div class="absolute top-3 left-3 z-10">
+    <span class="bg-[#6B7E45] text-[#F5ECD7] text-xs font-bold px-2 py-1 rounded-full tracking-wide uppercase shadow">
+      <%= game.badge %>
+    </span>
+  </div>
+
+  <!-- Imagen del juego -->
+  <div class="relative h-48 bg-[#E8D9BE] overflow-hidden flex items-center justify-center">
+    <img
+      src="<%= game.image %>"
+      alt="<%= game.name %>"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      onerror="this.onerror=null; this.src='/img/default-game.svg';"
+    />
+    <!-- Overlay decorativo -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#6B4F34]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="p-4 flex flex-col flex-1">
+    <h3 class="font-display text-[#6B4F34] text-lg font-bold mb-1 leading-tight"><%= game.name %></h3>
+
+    <!-- Metadatos -->
+    <div class="flex flex-wrap gap-2 text-xs text-[#6B4F34] mb-3">
+      <span class="flex items-center gap-1 bg-[#E8D9BE] rounded-full px-2 py-0.5">
+        👥 <%= game.players %>
+      </span>
+      <span class="flex items-center gap-1 bg-[#E8D9BE] rounded-full px-2 py-0.5">
+        ⏱ <%= game.duration %>
+      </span>
+      <span class="flex items-center gap-1 bg-[#E8D9BE] rounded-full px-2 py-0.5">
+        🎯 <%= game.age %>
+      </span>
+    </div>
+
+    <p class="text-sm text-[#5a3e2b] leading-relaxed flex-1 mb-4">
+      <%= game.description %>
+    </p>
+
+    <!-- Precio + CTAs -->
+    <div class="mt-auto">
+      <div class="flex items-center justify-between mb-3">
+        <span class="font-display text-[#6B7E45] text-2xl font-bold">
+          $<%= game.price.toFixed(2) %>
+        </span>
+        <a
+          href="/juego/<%= game.id %>"
+          class="text-[#6B4F34] hover:text-[#6B7E45] text-xs font-semibold uppercase tracking-wide
+                 border-b border-[#A8845F] hover:border-[#6B7E45] transition-colors duration-200"
+        >
+          Ver Detalle →
+        </a>
+      </div>
+      <!-- Botón Agregar al carrito -->
+      <form method="POST" action="/carrito/agregar">
+        <input type="hidden" name="gameId" value="<%= game.id %>" />
+        <input type="hidden" name="redirectTo" value="/catalogo" />
+        <button type="submit"
+                class="w-full bg-[#6B7E45] hover:bg-[#4F5E33] text-[#F5ECD7] text-sm font-bold
+                       py-2.5 rounded-xl tracking-wide uppercase shadow
+                       transition-colors duration-200">
+          🛒 Agregar al carrito
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Borde inferior decorativo -->
+  <div class="h-1 bg-gradient-to-r from-[#6B7E45] via-[#8FA660] to-[#6B7E45]"></div>
+</article>

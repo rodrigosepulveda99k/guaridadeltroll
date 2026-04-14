@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | La Guarida del Troll</title>
+
+  <!-- Tailwind CSS Play CDN (JIT, soporta clases arbitrarias como bg-[#8B6B4A]) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            troll: {
+              brown:      '#8B6B4A',
+              brownDark:  '#6B4F34',
+              brownLight: '#A8845F',
+              moss:       '#6B7E45',
+              mossDark:   '#4F5E33',
+              mossLight:  '#8FA660',
+              cream:      '#F5ECD7',
+              creamDark:  '#E8D9BE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @layer base {
+      body { font-family: 'Cinzel', Georgia, serif; }
+    }
+    @layer utilities {
+      .font-display { font-family: 'Cinzel Decorative', Georgia, serif; }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #6B4F34; }
+    ::-webkit-scrollbar-thumb { background: #6B7E45; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-[#8B6B4A] min-h-screen flex flex-col text-[#F5ECD7]">
+
+  <%- include('../partials/header') %>
+
+  <main class="flex-1 container mx-auto px-4 py-8">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

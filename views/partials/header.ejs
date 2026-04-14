@@ -1,0 +1,107 @@
+<!-- ══════════════════════════════════════════
+     PARTIAL: Header
+     ══════════════════════════════════════════ -->
+<header class="bg-[#6B4F34] shadow-lg border-b-4 border-[#6B7E45]">
+
+  <!-- ── Barra de navegación ── -->
+  <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-3">
+
+    <!-- Logo texto -->
+    <a href="/" class="flex-shrink-0 font-display text-[#8FA660] text-lg md:text-xl tracking-widest uppercase drop-shadow">
+      La Guarida del Troll
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button
+      id="nav-toggle"
+      class="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-lg hover:bg-[#8B6B4A] transition-colors"
+      aria-label="Abrir menú"
+    >
+      <span class="block w-6 h-0.5 bg-[#F5ECD7] rounded transition-all" id="bar1"></span>
+      <span class="block w-6 h-0.5 bg-[#F5ECD7] rounded transition-all" id="bar2"></span>
+      <span class="block w-6 h-0.5 bg-[#F5ECD7] rounded transition-all" id="bar3"></span>
+    </button>
+
+    <!-- Carrito (visible siempre) -->
+    <a href="/carrito" class="relative flex items-center justify-center w-10 h-10 rounded-lg hover:bg-[#8B6B4A] transition-colors font-semibold text-sm text-[#F5ECD7] uppercase tracking-wide" aria-label="Carrito">
+      Carrito
+      <span data-cart-count class="absolute -top-1 -right-1 bg-[#6B7E45] text-[#F5ECD7] text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow<%= cartCount > 0 ? '' : ' hidden' %>">
+        <%= cartCount %>
+      </span>
+    </a>
+
+    <!-- Navegación desktop -->
+    <nav class="hidden md:flex items-center gap-2" id="nav-menu">
+      <a href="/"
+         class="px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase transition-all duration-200
+                <%= currentPath === '/' ? 'bg-[#6B7E45] text-[#F5ECD7] shadow-md' : 'text-[#F5ECD7] hover:bg-[#8B6B4A] hover:text-[#8FA660]' %>">
+        Inicio
+      </a>
+      <a href="/catalogo"
+         class="px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase transition-all duration-200
+                <%= currentPath === '/catalogo' ? 'bg-[#6B7E45] text-[#F5ECD7] shadow-md' : 'text-[#F5ECD7] hover:bg-[#8B6B4A] hover:text-[#8FA660]' %>">
+        Catálogo
+      </a>
+      <a href="/carrito"
+         class="px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase transition-all duration-200
+                <%= currentPath === '/carrito' ? 'bg-[#6B7E45] text-[#F5ECD7] shadow-md' : 'text-[#F5ECD7] hover:bg-[#8B6B4A] hover:text-[#8FA660]' %>">
+        🛒 Carrito <span data-cart-count class="ml-1 bg-[#8FA660] text-[#3a2a1a] text-xs font-bold px-1.5 py-0.5 rounded-full<%= cartCount > 0 ? '' : ' hidden' %>"><%= cartCount %></span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Menú mobile desplegable -->
+  <nav id="mobile-menu" class="md:hidden hidden border-t border-[#8B6B4A] px-4 py-3 flex flex-col gap-2">
+    <a href="/carrito"
+       class="block px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase text-center transition-all duration-200
+              <%= currentPath === '/carrito' ? 'bg-[#6B7E45] text-[#F5ECD7]' : 'text-[#F5ECD7] hover:bg-[#8B6B4A]' %>">
+      🛒 Carrito <span data-cart-count class="<%= cartCount > 0 ? '' : 'hidden' %>">(<%= cartCount %>)</span>
+    </a>
+    <a href="/"
+       class="block px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase text-center transition-all duration-200
+              <%= currentPath === '/' ? 'bg-[#6B7E45] text-[#F5ECD7]' : 'text-[#F5ECD7] hover:bg-[#8B6B4A]' %>">
+      Inicio
+    </a>
+    <a href="/catalogo"
+       class="block px-4 py-2 rounded-lg font-semibold text-sm tracking-wide uppercase text-center transition-all duration-200
+              <%= currentPath === '/catalogo' ? 'bg-[#6B7E45] text-[#F5ECD7]' : 'text-[#F5ECD7] hover:bg-[#8B6B4A]' %>">
+      Catálogo
+    </a>
+  </nav>
+
+  <script>
+    document.getElementById('nav-toggle').addEventListener('click', function() {
+      var menu = document.getElementById('mobile-menu');
+      var b1 = document.getElementById('bar1');
+      var b3 = document.getElementById('bar3');
+      menu.classList.toggle('hidden');
+      b1.classList.toggle('rotate-45');
+      b1.classList.toggle('translate-y-2');
+      b3.classList.toggle('-rotate-45');
+      b3.classList.toggle('-translate-y-2');
+    });
+  </script>
+
+  <!-- ── Banner de Bienvenida ── -->
+  <div class="relative overflow-hidden border-t border-[#8B6B4A]"
+       style="min-height: 160px; background: linear-gradient(135deg, #5a3e28 0%, #6B4F34 50%, #4F3a22 100%);">
+
+    <!-- Contenido del banner -->
+    <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 py-6 gap-2">
+      <!-- Texto bienvenida -->
+      <div>
+        <p class="text-[#8FA660] text-xs tracking-[0.35em] uppercase font-semibold mb-1">✦ ✦ ✦</p>
+        <h2 class="font-display text-[#F5ECD7] text-xl md:text-3xl tracking-widest uppercase leading-tight drop-shadow-lg">
+          BIENVENIDO A LA GUARIDA DEL TROLL
+        </h2>
+        <p class="text-[#E8D9BE] text-xs md:text-sm tracking-wide mt-1 opacity-80">
+          Abrí la caja · Armá la mesa · Disfrutá la aventura
+        </p>
+        <p class="text-[#8FA660] text-xs tracking-[0.35em] uppercase font-semibold mt-1">✦ ✦ ✦</p>
+      </div>
+    </div>
+
+  </div>
+
+</header>

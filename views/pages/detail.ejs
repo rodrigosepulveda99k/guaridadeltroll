@@ -1,0 +1,92 @@
+<!-- ══════════════════════════════════════════
+     VIEW: Detalle de Juego
+     ══════════════════════════════════════════ -->
+
+<section class="max-w-4xl mx-auto px-4 py-8">
+
+  <!-- Breadcrumb -->
+  <nav class="text-sm text-[#A8845F] mb-6">
+    <a href="/" class="hover:text-[#8FA660] transition-colors">Inicio</a>
+    <span class="mx-2">›</span>
+    <a href="/catalogo" class="hover:text-[#8FA660] transition-colors">Catálogo</a>
+    <span class="mx-2">›</span>
+    <span class="text-[#F5ECD7]"><%= game.name %></span>
+  </nav>
+
+  <!-- Card de detalle -->
+  <div class="bg-[#F5ECD7] text-[#3a2a1a] rounded-3xl overflow-hidden shadow-2xl border-2 border-[#6B7E45]">
+
+    <div class="md:flex">
+
+      <!-- Imagen -->
+      <div class="md:w-5/12 h-64 md:h-auto bg-[#E8D9BE] flex items-center justify-center relative overflow-hidden">
+        <img
+          src="<%= game.image %>"
+          alt="<%= game.name %>"
+          class="w-full h-full object-cover"
+          onerror="this.onerror=null; this.src='/img/default-game.svg';"
+        />
+        <!-- Badge -->
+        <div class="absolute top-4 left-4">
+          <span class="bg-[#6B7E45] text-[#F5ECD7] text-xs font-bold px-3 py-1 rounded-full tracking-wide uppercase shadow">
+            <%= game.badge %>
+          </span>
+        </div>
+      </div>
+
+      <!-- Información -->
+      <div class="md:w-7/12 p-8 flex flex-col">
+        <h2 class="font-display text-[#6B4F34] text-3xl font-bold mb-2"><%= game.name %></h2>
+        <p class="text-[#8B6B4A] text-sm tracking-wide mb-4"><%= game.category %></p>
+
+        <!-- Meta chips -->
+        <div class="flex flex-wrap gap-3 mb-6">
+          <span class="flex items-center gap-1.5 bg-[#E8D9BE] text-[#5a3e2b] text-sm rounded-full px-3 py-1">
+            👥 <strong>Jugadores:</strong> <%= game.players %>
+          </span>
+          <span class="flex items-center gap-1.5 bg-[#E8D9BE] text-[#5a3e2b] text-sm rounded-full px-3 py-1">
+            ⏱ <strong>Duración:</strong> <%= game.duration %>
+          </span>
+          <span class="flex items-center gap-1.5 bg-[#E8D9BE] text-[#5a3e2b] text-sm rounded-full px-3 py-1">
+            🎯 <strong>Edad:</strong> <%= game.age %>
+          </span>
+        </div>
+
+        <!-- Descripción -->
+        <p class="text-[#5a3e2b] leading-relaxed mb-8 flex-1"><%= game.description %></p>
+
+        <!-- Precio + acciones -->
+        <div class="border-t border-[#D4C0A0] pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-[#8B6B4A] text-xs uppercase tracking-wide mb-1">Precio</p>
+            <p class="font-display text-[#6B7E45] text-4xl font-bold">$<%= game.price.toFixed(2) %></p>
+          </div>
+          <div class="flex gap-3">
+            <a
+              href="/catalogo"
+              class="border-2 border-[#A8845F] hover:border-[#6B7E45] text-[#6B4F34] text-sm font-semibold
+                     px-5 py-2.5 rounded-xl uppercase tracking-wide transition-colors duration-200"
+            >
+              ← Volver
+            </a>
+            <form method="POST" action="/carrito/agregar">
+              <input type="hidden" name="gameId" value="<%= game.id %>" />
+              <input type="hidden" name="redirectTo" value="/juego/<%= game.id %>" />
+              <button type="submit"
+                      class="bg-[#6B7E45] hover:bg-[#4F5E33] text-[#F5ECD7] text-sm font-bold
+                             px-5 py-2.5 rounded-xl uppercase tracking-wide shadow
+                             transition-colors duration-200">
+                🛒 Agregar al carrito
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Borde inferior decorativo -->
+    <div class="h-2 bg-gradient-to-r from-[#6B7E45] via-[#8FA660] to-[#6B7E45]"></div>
+  </div>
+
+</section>

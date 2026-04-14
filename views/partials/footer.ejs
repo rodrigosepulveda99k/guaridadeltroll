@@ -1,0 +1,44 @@
+<!-- ══════════════════════════════════════════
+     PARTIAL: Footer
+     ══════════════════════════════════════════ -->
+<footer class="bg-[#6B4F34] border-t-4 border-[#6B7E45] mt-auto">
+  <div class="container mx-auto px-4 py-8">
+
+    <!-- Dados decorativos + frase -->
+    <div class="text-center mb-6">
+      <div class="flex justify-center items-center gap-3 mb-3">
+        <span class="text-3xl select-none">⚀</span>
+        <span class="text-3xl select-none">⚅</span>
+        <span class="text-3xl select-none">⚃</span>
+      </div>
+      <p class="font-display text-[#F5ECD7] text-lg md:text-xl tracking-wider">
+        "Que los dados siempre estén a tu favor"
+      </p>
+      <div class="flex justify-center items-center gap-3 mt-3">
+        <span class="text-3xl select-none">⚂</span>
+        <span class="text-3xl select-none">⚄</span>
+        <span class="text-3xl select-none">⚁</span>
+      </div>
+    </div>
+
+    <!-- Links + info -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-t border-[#8B6B4A] pt-6">
+      <div class="flex items-center gap-2">
+        <img src="/img/logo-troll.png" alt="" class="w-8 h-8 object-contain opacity-80" />
+        <img src="/img/guarida-verde.png" alt="La Guarida del Troll" class="h-8 object-contain opacity-80" />
+      </div>
+
+      <nav>
+        <ul class="flex gap-4 text-sm">
+          <li><a href="/" class="text-[#F5ECD7] hover:text-[#8FA660] transition-colors">Inicio</a></li>
+          <li><a href="/catalogo" class="text-[#F5ECD7] hover:text-[#8FA660] transition-colors">Catálogo</a></li>
+        </ul>
+      </nav>
+
+      <p class="text-[#A8845F] text-xs tracking-wide">
+        &copy; <%= new Date().getFullYear() %> La Guarida del Troll
+      </p>
+    </div>
+
+  </div>
+</footer>

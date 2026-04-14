@@ -1,0 +1,21 @@
+{
+  "name": "guarida-del-troll",
+  "version": "1.0.0",
+  "description": "Tienda de juegos de mesa - La Guarida del Troll",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --watch"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "jimp": "^1.6.1",
+    "nodemon": "^3.1.4",
+    "tailwindcss": "^3.4.4"
+  }
+}
